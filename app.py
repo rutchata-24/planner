@@ -42,6 +42,21 @@ h1 {font-weight:300!important}
 [data-testid="stSidebar"] [data-testid="stExpanderDetails"] {padding:0 0 .5rem .9rem}
 [class*="st-key-nav_"] button p {font-size:.82rem!important}
 [class*="st-key-nav_"] button {min-height:1.7rem!important; padding-top:.1rem; padding-bottom:.1rem}
+[data-testid="stSidebarHeader"] {height:auto; padding-bottom:0; margin-bottom:0}
+@media (max-width: 640px) {
+  .block-container {padding:3.5rem 1rem 2rem!important}
+  [class*="st-key-row_"] [data-testid="stHorizontalBlock"] {flex-wrap:nowrap!important; gap:.4rem}
+  [class*="st-key-row_"] [data-testid="stColumn"] {min-width:0!important}
+  .st-key-head_row [data-testid="stHorizontalBlock"] {flex-wrap:wrap!important; gap:.5rem}
+  .st-key-head_row [data-testid="stColumn"]:nth-child(1) {flex:1 1 100%!important}
+  .st-key-head_row [data-testid="stColumn"]:nth-child(2) {flex:1 1 0!important; min-width:0!important}
+  .st-key-head_row [data-testid="stColumn"]:nth-child(3) {flex:0 0 auto!important; min-width:0!important; width:auto!important}
+  [class*="st-key-title_"] button p {font-size:1.6rem!important; white-space:normal!important; overflow:visible!important; text-overflow:clip!important; line-height:1.3}
+  [class*="st-key-title_"] button, [class*="st-key-title_"] button * {white-space:normal!important}
+  [class*="st-key-tools_"] {flex-wrap:nowrap!important}
+  [class*="st-key-tools_"] button {min-width:2.5rem!important; padding-left:.5rem; padding-right:.5rem}
+  h3 {font-size:1.25rem!important}
+}
 .v {width:14px; height:25px} .h {width:25px; height:14px}
 </style>""", unsafe_allow_html=True)
 
@@ -879,7 +894,8 @@ def arrange_list():
     st.caption("Drag a trip, or use the arrows.")
     drag_trips()
     for i, t in enumerate(trips):
-        name, up, down = st.columns([6, 1, 1], vertical_alignment="center")
+        with st.container(key=f"row_arr_{t['id']}"):
+            name, up, down = st.columns([6, 1, 1], vertical_alignment="center")
         name.markdown(f"**{t['name'] or 'Untitled trip'}**")
         arrows(trips, i, t["id"], up, down)
 
@@ -888,7 +904,8 @@ with st.sidebar:
     st.header("Trips", anchor=False,
               help="  \n".join(f":{color}[●] {label}" for label, color in STATUS.items()))
     arranging = st.session_state.get("arranging", False)
-    left, right = st.columns([3, 1], vertical_alignment="center")
+    with st.container(key="row_side"):
+        left, right = st.columns([3, 1], vertical_alignment="center")
     with left.container(horizontal=True):
         st.button("Add trip +", key="new_trip", type="tertiary", on_click=add_trip)
         st.button("", icon=":material/check:" if arranging else ":material/swap_vert:",
@@ -977,7 +994,8 @@ if trip is None:
     st.stop()
 
 st.caption(parent["name"])
-head, mark, side = st.columns([6, 2, 1], vertical_alignment="center")
+with st.container(key="head_row"):
+    head, mark, side = st.columns([6, 2, 1], vertical_alignment="center")
 with head:
     title(trip, "Untitled content")
 status_key = f"status_{trip['id']}"
@@ -997,7 +1015,8 @@ side.button("", icon=":material/delete:", help="Move to bin", key=f"bin_{trip['i
 script, footage, refs = st.tabs(["Planning", "Footage", "References"])
 
 with script:
-    left, right = st.columns([1, 1], vertical_alignment="center")
+    with st.container(key="row_topic"):
+        left, right = st.columns([1, 2], vertical_alignment="center")
     left.markdown("<p class='key-head'>Topic</p>", unsafe_allow_html=True)
     script_tools = right.empty()
     field(trip, "topic", "Topic", label_visibility="collapsed", placeholder="What is this video about?")
