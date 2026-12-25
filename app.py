@@ -741,6 +741,27 @@ def trip_when(t):
     return "Tomorrow" if days == 1 else f"In {days} days"
 
 
+def wanderlog_link(trip):
+    """A quiet link once saved; the input box shows only while adding or editing."""
+    editing, box = f"edit_link_{trip['id']}", f"wanderlog_{trip['id']}"
+    url = trip["wanderlog"].strip()
+    if url and not st.session_state.get(editing):
+        with st.container(horizontal=True, vertical_alignment="center"):
+            st.link_button("Wanderlog", clean_url(url), icon=":material/map:", type="tertiary")
+            st.button("", icon=":material/edit:", help="Change link", type="tertiary", key=f"link_{trip['id']}",
+                      on_click=st.session_state.__setitem__, args=(editing, True))
+        return
+
+    def done():
+        trip["wanderlog"] = st.session_state[box].strip()
+        st.session_state[editing] = False
+        save()
+
+    with st.form(f"link_form_{trip['id']}", border=False):
+        st.text_input("Wanderlog link", value=trip["wanderlog"], key=box, placeholder="Paste your trip link")
+        st.form_submit_button("Save link", on_click=done)
+
+
 def budget_section(trip):
     editing = f"edit_budget_{trip['id']}"
     flip = st.session_state.__setitem__
@@ -972,9 +993,7 @@ if trip is None:
     with plan_tab:
         date_row(parent)
         plan_box(parent)
-        field(parent, "wanderlog", "Wanderlog link", placeholder="Paste your trip link")
-        if parent["wanderlog"].strip():
-            st.link_button("Open in Wanderlog", clean_url(parent["wanderlog"]))
+        wanderlog_link(parent)
         st.button("Add content", key="add_main", on_click=add_content, args=(parent,), type="primary")
         with st.expander("Import a content file"):
             up = st.file_uploader("Content file (.json)", type="json", key=f"imp_{parent['id']}")
