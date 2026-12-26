@@ -216,6 +216,12 @@ TIME_LEAD = re.compile(rf"(\s*(?:[-•]\s*)?)({CLOCK}(?:\s*[-–—~]\s*{CLOCK})
 ROUTE = re.compile(r"\b([A-Z]{3})\s*(?:→|->|✈️?)\s*([A-Z]{3})\b")
 
 
+def text_card(text):
+    """Free text in the same rounded box, in the app's own font, line breaks kept."""
+    return ("<div style='background:rgba(128,128,128,.09);border-radius:16px;padding:.8rem 1.1rem;margin:.45rem 0;"
+            f"line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere'>{html.escape(text.strip())}</div>")
+
+
 def card(title, lines=(), footer=""):
     """One rounded card. `title` and `footer` are plain text; `title` may be a flight route."""
     route = ROUTE.search(title)
@@ -234,7 +240,12 @@ def card(title, lines=(), footer=""):
 
 def format_plan(text):
     """Dates become headings and each timed line becomes a card. Lines under it join the card."""
-    out, current = [], None
+    out, current, loose = [], None, []
+
+    def flush():
+        if "".join(loose).strip():
+            out.append(text_card("\n".join(loose)))
+        loose.clear()
 
     def close():
         nonlocal current
@@ -247,18 +258,22 @@ def format_plan(text):
         m = TIME_LEAD.fullmatch(line)
         if DATE_LINE.fullmatch(line):
             close()
+            flush()
             out.append(f"<div style='font-weight:700;color:#1F5C73;margin:1rem 0 .2rem'>{html.escape(line)}</div>")
         elif m:
             close()
+            flush()
             when = m[2].strip().rstrip(":")
             current = [m[3].strip(" :-–") or when, when if m[3].strip(" :-–") else ""]
         elif not line:
             close()
+            loose.append("")
         elif current:
             current.append(line)
         else:
-            out.append(f"<div style='line-height:1.8'>{html.escape(line)}</div>")
+            loose.append(line)
     close()
+    flush()
     return "".join(out) or "<div></div>"
 
 
@@ -1062,10 +1077,14 @@ def paste_content(trip):
 
 
 def text_block(label, text):
-    """Read-only text with a built-in copy icon."""
+    """Read-only text card with a copy icon beside its heading."""
     if str(text).strip():
-        st.markdown(f"<p class='key-head'>{label}</p>", unsafe_allow_html=True)
-        st.code(text, language=None, wrap_lines=True)
+        with st.container(horizontal=True, vertical_alignment="center"):
+            st.markdown(f"<p class='key-head'>{label}</p>", unsafe_allow_html=True, width="content")
+            if st.button("", icon=":material/content_copy:", help=f"Copy {label.lower()}", key=f"copy_{label}",
+                         type="tertiary"):
+                copy_dialog(text)
+        st.html(text_card(text))
 
 
 @st.dialog("Copy text")
@@ -1112,16 +1131,9 @@ def read_only(trip, content):
     with planning:
         for label, key in (("Topic", "topic"), ("Hook", "hook"), ("Note", "note")):
             text_block(label, content[key])
-        cards = []
-        for row in content["script"]:
-            v = {k: str(row.get(k, "")).strip() for k in SCRIPT_COLS}
-            if any(v.values()):
-                title = v["Section"] or v["Shot"] or v["Time"] or "Scene"
-                cards.append(card(title, [v["Time"] if v["Time"] != title else "",
-                                          v["Shot"] if v["Shot"] != title else "",
-                                          f"“{v['Voice over']}”" if v["Voice over"] else ""], v["Text overlay"]))
-        if cards:
-            st.html("".join(cards))
+        if content["script"]:
+            st.dataframe(pd.DataFrame(content["script"], columns=SCRIPT_COLS).fillna(""),
+                         hide_index=True, width="stretch")
         if content["script"]:
             if st.button("", icon=":material/content_copy:", help="Copy script", key="copy_script", type="tertiary"):
                 copy_dialog("\n".join("\t".join(str(r.get(k, "")) for k in SCRIPT_COLS) for r in content["script"]))
