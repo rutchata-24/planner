@@ -1,7 +1,8 @@
 """Shorts planner: pre-production for short travel videos.  Run: streamlit run app.py"""
+import base64
 import datetime as dt
 import hmac, html, io, json, os, re, time, uuid
-import urllib.parse, urllib.request
+import urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 import pandas as pd
 import streamlit as st
@@ -91,8 +92,81 @@ def sample_data():
     return {"trips": [trip], "bin": []}
 
 
+def github(path, body=None):
+    """One call to the GitHub API for the data repo."""
+    request = urllib.request.Request(
+        f"https://api.github.com/repos/{secret('GITHUB_REPO')}{path}",
+        data=json.dumps(body).encode() if body else None, method="PUT" if body else "GET",
+        headers={"Authorization": f"Bearer {secret('GITHUB_TOKEN')}", "User-Agent": "shorts-planner",
+                 "Accept": "application/vnd.github+json"})
+    with urllib.request.urlopen(request, timeout=10) as r:
+        return json.load(r)
+
+
+def dump(data):
+    return json.dumps(data, ensure_ascii=False, indent=2)
+
+
+def sync():
+    """Load the newest copy, so every device shows the same data."""
+    state = st.session_state
+    if "data" in state and not state.get("stale") and time.time() - state.get("checked", 0) < 10:
+        return
+    try:
+        try:
+            found = github("/contents/trips.json")
+        except urllib.error.HTTPError as err:
+            if err.code != 404:
+                raise
+            github("")  # fails if the repo name or token is wrong
+            found = None
+        if found and found["sha"] != state.get("sha"):
+            raw = found.get("content") or github(f"/git/blobs/{found['sha']}")["content"]
+            fresh = upgrade(migrate(json.loads(base64.b64decode(raw).decode("utf-8"))))
+            state.data, state.sha, state.saved, state.seen = fresh, found["sha"], dump(fresh), {}
+            state.history = []  # never undo another device's changes
+        elif not found and "data" not in state:
+            state.data, state.sha = upgrade(sample_data()), None
+        state.checked, state.stale = time.time(), False
+    except (OSError, ValueError, KeyError):
+        if "data" not in state:  # never start from sample data and overwrite the real file
+            st.error("Couldn't load your data from GitHub. Check GITHUB_REPO and GITHUB_TOKEN, then reload.")
+            st.stop()
+        st.toast("Couldn't check GitHub for changes.")
+
+
+def save_online(text):
+    state = st.session_state
+    body = {"message": "Update trips", "content": base64.b64encode(text.encode("utf-8")).decode()}
+    if state.get("sha"):
+        body["sha"] = state.sha  # GitHub rejects the write if another device saved first
+    try:
+        state.sha = github("/contents/trips.json", body)["content"]["sha"]
+        state.saved = text
+    except urllib.error.HTTPError as err:
+        if err.code in (409, 422):
+            state.stale = True
+            st.toast("Another device saved first. Your last change wasn't saved, so please redo it.")
+        else:
+            st.toast(f"Not saved: GitHub returned {err.code}. Check the token's permission.")
+    except (OSError, ValueError, KeyError):
+        st.toast("Not saved: couldn't reach GitHub.")
+
+
 def save():
+    state = st.session_state
+    before, new = state.get("saved"), dump(state.data)
+    if before and new != before:
+        state.history = (state.get("history", []) + [before])[-30:]
+    write()
+
+
+def write():
     text = json.dumps(st.session_state.data, ensure_ascii=False, indent=2)
+    if secret("GITHUB_TOKEN"):
+        if text != st.session_state.get("saved"):
+            save_online(text)
+        return
     if text == st.session_state.get("saved") and DB.exists():
         return
     tmp = DB.with_suffix(".tmp")
@@ -468,17 +542,24 @@ def secret(name):
 
 
 def require_password():
-    password = secret("APP_PASSWORD")
-    if not password or st.session_state.get("signed_in"):
+    user, password = secret("APP_USERNAME"), secret("APP_PASSWORD")
+    if not password:
+        if secret("GITHUB_TOKEN"):  # never expose synced data without a login
+            st.error("Add APP_PASSWORD to Secrets to use synced storage.")
+            st.stop()
+        return
+    if st.session_state.get("signed_in"):
         return
     with st.form("sign_in"):
-        typed = st.text_input("Password", type="password")
+        name = st.text_input("Username", autocomplete="username") if user else ""
+        typed = st.text_input("Password", type="password", autocomplete="current-password")
         if st.form_submit_button("Sign in"):
-            if hmac.compare_digest(typed.encode(), password.encode()):
+            ok_name = not user or hmac.compare_digest(name.strip().encode(), user.encode())
+            if hmac.compare_digest(typed.encode(), password.encode()) and ok_name:
                 st.session_state.signed_in = True
                 st.rerun()
             time.sleep(1)  # slows down guessing
-            st.error("Wrong password.")
+            st.error("Wrong username or password.")
     st.stop()
 
 
@@ -602,6 +683,8 @@ def pin_section(content):
 
 
 require_password()
+if secret("GITHUB_TOKEN"):
+    sync()
 
 if "data" not in st.session_state:
     try:
@@ -921,17 +1004,105 @@ def arrange_list():
         arrows(trips, i, t["id"], up, down)
 
 
+def undo():
+    state = st.session_state
+    if state.get("history"):
+        state.data = json.loads(state.history.pop())
+        state.seen = {}
+        write()
+
+
+def copy_content(content):
+    st.session_state.clip = json.dumps(content, ensure_ascii=False)
+    st.toast("Content copied. Open a trip and paste it.")
+
+
+def paste_content(trip):
+    content = json.loads(st.session_state.clip)
+    content["id"], content["name"] = uid(), f"{content['name']} (copy)"
+    for item in content["refs"] + content["pins"]:
+        item["id"] = uid()
+    trip["contents"].append(content)
+    open_item(trip["id"], content["id"])
+    save()
+
+
+def text_block(label, text):
+    """Read-only text with a built-in copy icon."""
+    if str(text).strip():
+        st.markdown(f"<p class='key-head'>{label}</p>", unsafe_allow_html=True)
+        st.code(text, language=None, wrap_lines=True)
+
+
+def read_only(trip, content):
+    if content is None:
+        st.title(trip["name"] or "Untitled trip")
+        st.caption(trip_dates(trip))
+        if trip["wanderlog"].strip():
+            st.link_button("Wanderlog", clean_url(trip["wanderlog"]), icon=":material/map:", type="tertiary")
+        plan_tab, budget_tab = st.tabs(["Travel plan", "Budget"])
+        with plan_tab:
+            st.html(format_plan(trip["plan"]))
+            if trip["plan"]:
+                with st.expander("Copy plan"):
+                    st.code(trip["plan"], language=None, wrap_lines=True)
+        with budget_tab:
+            st.metric(f"Total ({HOME})", f"{sum(in_home(r) or 0 for r in trip['budget']):,.2f}")
+            if trip["budget"]:
+                expense_list(trip["budget"])
+        return
+    st.caption(f"{trip['name']} · :{STATUS[content['status']]}[●] {content['status']}")
+    st.title(content["name"] or "Untitled content")
+    planning, footage, refs = st.tabs(["Planning", "Footage", "References"])
+    with planning:
+        for label, key in (("Topic", "topic"), ("Hook", "hook"), ("Note", "note")):
+            text_block(label, content[key])
+        for row in content["script"]:
+            if any(str(v).strip() for v in row.values()):
+                lines = [f"<b>{html.escape(str(row.get('Time', '')))} {html.escape(str(row.get('Section', '')))}</b>"]
+                lines += [f"<small>{k}</small> {html.escape(str(row.get(k, '')))}"
+                          for k in SCRIPT_COLS[2:] if str(row.get(k, "")).strip()]
+                st.html("<div style='border-bottom:1px solid #8883;padding:.4rem 0'>" + "<br>".join(lines) + "</div>")
+        if content["script"]:
+            with st.expander("Copy script"):
+                st.code("\n".join("\t".join(str(r.get(k, "")) for k in SCRIPT_COLS) for r in content["script"]),
+                        language=None)
+    with footage:
+        for side, label in (("vertical", "Vertical 9:16"), ("horizontal", "Horizontal 16:9")):
+            st.subheader(label)
+            for i, row in enumerate(content[side]):
+                if not (row.get("Footage") or row.get("Location")):
+                    continue
+                key = f"v_{content['id']}_{side}_{i}"
+                if not on_screen(key) or key not in st.session_state:
+                    st.session_state[key] = bool(row.get("Done"))
+
+                def tick(row=row, key=key):
+                    row["Done"] = st.session_state[key]
+                    save()
+
+                st.checkbox(row.get("Footage") or row.get("Location"), key=key, on_change=tick)
+                if row.get("Location"):
+                    st.markdown(f"[{row['Location']}]({map_link(row['Location'])})")
+    with refs:
+        for i, ref in enumerate(content["refs"], 1):
+            st.link_button(ref["title"] or f"Reference {i}", ref["url"], type="tertiary")
+
+
+viewing = st.session_state.get("viewing", True)  # opens locked, so a stray tap can't edit
+
 with st.sidebar:
     st.header("Trips", anchor=False,
               help="  \n".join(f":{color}[●] {label}" for label, color in STATUS.items()))
-    arranging = st.session_state.get("arranging", False)
+    arranging = st.session_state.get("arranging", False) and not viewing
     with st.container(key="row_side"):
         left, right = st.columns([3, 1], vertical_alignment="center")
-    with left.container(horizontal=True):
-        st.button("Add trip +", key="new_trip", type="tertiary", on_click=add_trip)
-        st.button("", icon=":material/check:" if arranging else ":material/swap_vert:",
-                  help="Finish arranging" if arranging else "Rearrange trips", key="arrange", type="tertiary",
-                  on_click=st.session_state.__setitem__, args=("arranging", not arranging))
+    if not viewing:
+        with left.container(horizontal=True):
+            st.button("Add trip +", key="new_trip", type="tertiary", on_click=add_trip)
+            st.button("", icon=":material/check:" if arranging else ":material/swap_vert:",
+                      help="Finish arranging" if arranging else "Rearrange trips", key="arrange", type="tertiary",
+                      on_click=st.session_state.__setitem__, args=("arranging", not arranging))
     wanted = "All"
     if not arranging:
         with right.container(horizontal=True, horizontal_alignment="right"):
@@ -959,21 +1130,35 @@ with st.sidebar:
                               help=c["status"], key=f"nav_{c['id']}", width="stretch",
                               type="primary" if c["id"] == st.session_state.get("content") else "secondary",
                               on_click=open_item, args=(t["id"], c["id"]))
-                st.button("Add content", key=f"add_{t['id']}", type="tertiary", icon=":material/add:",
-                          on_click=add_content, args=(t,))
+                if not viewing:
+                    st.button("Add content", key=f"add_{t['id']}", type="tertiary", icon=":material/add:",
+                              on_click=add_content, args=(t,))
         if wanted != "All" and not shown_any:
             st.caption(f"Nothing is {wanted.lower()}.")
     st.divider()
     st.button("Summary", icon=":material/bar_chart:", type="tertiary",
               on_click=st.session_state.__setitem__, args=("page", "summary"))
     with st.container(horizontal=True):
-        if st.button("", icon=":material/delete:", help=f"Recycle bin ({len(trash)})", key="open_bin", type="tertiary"):
+        if not viewing and st.button("", icon=":material/delete:", help=f"Recycle bin ({len(trash)})", key="open_bin", type="tertiary"):
             bin_dialog()
         st.download_button("", json.dumps(data, ensure_ascii=False, indent=2), "trips.json",
                            "application/json", icon=":material/backup:", help="Back up everything", key="backup", type="tertiary")
-        if st.button("", icon=":material/settings_backup_restore:", help="Restore a backup", key="restore_backup",
+        if not viewing and st.button("", icon=":material/settings_backup_restore:", help="Restore a backup", key="restore_backup",
                      type="tertiary"):
             restore_dialog()
+
+current = next((t for t in trips if t["id"] == st.session_state.get("trip")), None)
+opened = next((c for c in current["contents"] if c["id"] == st.session_state.get("content")), None) if current else None
+with st.container(key="tools_top", horizontal=True, horizontal_alignment="right", gap=None):
+    st.button("", icon=":material/edit:" if viewing else ":material/visibility:", key="mode",
+              help="Edit" if viewing else "View only", on_click=st.session_state.__setitem__, args=("viewing", not viewing))
+    st.button("", icon=":material/undo:", help="Undo", key="undo", on_click=undo,
+              disabled=not st.session_state.get("history"))
+    st.button("", icon=":material/content_copy:", help="Copy content", key="copy", on_click=copy_content,
+              args=(opened,), disabled=opened is None)
+    st.button("", icon=":material/content_paste:", help="Paste content into this trip", key="paste",
+              on_click=paste_content, args=(current,),
+              disabled=viewing or current is None or "clip" not in st.session_state)
 
 if st.session_state.get("page") == "summary":
     show_summary()
@@ -986,6 +1171,10 @@ if not trips:
 
 parent = next(t for t in trips if t["id"] == st.session_state.trip)
 trip = next((c for c in parent["contents"] if c["id"] == st.session_state.get("content")), None)
+
+if viewing:
+    read_only(parent, trip)
+    st.stop()
 
 if trip is None:
     title(parent, "Untitled trip")
