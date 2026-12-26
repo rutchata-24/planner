@@ -213,68 +213,32 @@ def map_link(place):
 DATE_LINE = re.compile(r"(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*,?\s+[A-Z][a-z]+\.?\s+\d{1,2},?\s+\d{4}")
 CLOCK = r"\d{1,2}[:.]\d{2}(?:\s*[APap][Mm])?"
 TIME_LEAD = re.compile(rf"(\s*(?:[-•]\s*)?)({CLOCK}(?:\s*[-–—~]\s*{CLOCK})?\s*:?)(.*)")
-ROUTE = re.compile(r"\b([A-Z]{3})\s*(?:→|->|✈️?)\s*([A-Z]{3})\b")
+
+
+CARD_FONT = "font-family:'Source Sans','Source Sans Pro','Source Sans 3',sans-serif;font-size:.875rem;"
 
 
 def text_card(text):
     """Free text in the same rounded box, in the app's own font, line breaks kept."""
-    return ("<div style='background:rgba(128,128,128,.09);border-radius:16px;padding:.8rem 1.1rem;margin:.45rem 0;"
+    return (f"<div style='{CARD_FONT}background:rgba(128,128,128,.09);border-radius:16px;padding:.8rem 1.1rem;margin:.45rem 0;"
             f"line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere'>{html.escape(text.strip())}</div>")
 
 
-def card(title, lines=(), footer=""):
-    """One rounded card. `title` and `footer` are plain text; `title` may be a flight route."""
-    route = ROUTE.search(title)
-    if route:
-        head = f"{route[1]} <span style='opacity:.35;margin:0 1rem'>→</span> {route[2]}"
-        footer = footer or (title[:route.start()] + title[route.end():]).strip(" -–:,")
-    else:
-        head = html.escape(title)
-    body = "".join(f"<div>{html.escape(x)}</div>" for x in lines if x)
-    foot = (f"<div style='font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;"
-            f"opacity:.55;margin-top:.15rem'>{html.escape(footer)}</div>") if footer else ""
-    return (f"<div style='background:rgba(128,128,128,.09);border-radius:16px;padding:.8rem 1.1rem;"
-            f"margin:.45rem 0;line-height:1.55;overflow-wrap:anywhere'>"
-            f"<div style='font-weight:700'>{head}</div>{body}{foot}</div>")
-
-
 def format_plan(text):
-    """Dates become headings and each timed line becomes a card. Lines under it join the card."""
-    out, current, loose = [], None, []
-
-    def flush():
-        if "".join(loose).strip():
-            out.append(text_card("\n".join(loose)))
-        loose.clear()
-
-    def close():
-        nonlocal current
-        if current:
-            out.append(card(current[0], current[1:]))
-            current = None
-
-    for line in text.splitlines():
-        line = line.strip()
+    """The whole plan in one card, as typed, with date lines and leading times in bold."""
+    if not text.strip():
+        return "<div></div>"
+    out = []
+    for line in text.strip().splitlines():
         m = TIME_LEAD.fullmatch(line)
-        if DATE_LINE.fullmatch(line):
-            close()
-            flush()
-            out.append(f"<div style='font-weight:700;color:#1F5C73;margin:1rem 0 .2rem'>{html.escape(line)}</div>")
+        if DATE_LINE.fullmatch(line.strip()):
+            out.append(f"<b>{html.escape(line.strip())}</b>")
         elif m:
-            close()
-            flush()
-            when = m[2].strip().rstrip(":")
-            current = [m[3].strip(" :-–") or when, when if m[3].strip(" :-–") else ""]
-        elif not line:
-            close()
-            loose.append("")
-        elif current:
-            current.append(line)
+            out.append(f"{html.escape(m[1])}<b>{html.escape(m[2])}</b>{html.escape(m[3])}")
         else:
-            loose.append(line)
-    close()
-    flush()
-    return "".join(out) or "<div></div>"
+            out.append(html.escape(line))
+    return (f"<div style='{CARD_FONT}background:rgba(128,128,128,.09);border-radius:16px;padding:.8rem 1.1rem;"
+            f"margin:.45rem 0;line-height:1.7;overflow-wrap:anywhere'>{'<br>'.join(out)}</div>")
 
 
 def plan_box(trip):
@@ -674,24 +638,25 @@ async function init() {
 <script async src="https://maps.googleapis.com/maps/api/js?key=__KEY__&loading=async&callback=init"></script>"""
 
 
-def pin_section(content):
+def pin_section(content, readonly=False):
     st.subheader("Shooting locations")
     key = maps_key()
-    with st.form(f"pin_{content['id']}", clear_on_submit=False, border=False):
-        a, b = st.columns([2, 3])
-        label = a.text_input("Pin name", placeholder="Basketball court view")
-        query = b.text_input("Place or coordinates", placeholder="Place name, or 22.2819, 114.1282")
-        if st.form_submit_button("Add pin"):
-            try:
-                if not query.strip():
-                    raise ValueError("Type a place or coordinates first.")
-                lat, lng = locate(query, key)
-                content["pins"].append({"id": uid(), "name": label.strip() or query.strip(), "lat": lat, "lng": lng})
-                save()
-            except ValueError as err:
-                st.warning(str(err))
+    if not readonly:
+        with st.form(f"pin_{content['id']}", clear_on_submit=False, border=False):
+            a, b = st.columns([2, 3])
+            label = a.text_input("Pin name", placeholder="Basketball court view")
+            query = b.text_input("Place or coordinates", placeholder="Place name, or 22.2819, 114.1282")
+            if st.form_submit_button("Add pin"):
+                try:
+                    if not query.strip():
+                        raise ValueError("Type a place or coordinates first.")
+                    lat, lng = locate(query, key)
+                    content["pins"].append({"id": uid(), "name": label.strip() or query.strip(), "lat": lat, "lng": lng})
+                    save()
+                except ValueError as err:
+                    st.warning(str(err))
     pins = content["pins"]
-    if st.button("Pin locations from the footage lists", key=f"pinall_{content['id']}"):
+    if not readonly and st.button("Pin locations from the footage lists", key=f"pinall_{content['id']}"):
         done, failed = {p["name"].strip().lower() for p in pins}, []
         for row in content["vertical"] + content["horizontal"]:
             place = str(row.get("Location") or "").strip()
@@ -725,7 +690,7 @@ def pin_section(content):
         a, b, c = st.columns([5, 2, 1])
         a.write(f"{i}. {p['name']}")
         b.link_button("Open in Google Maps", f"https://www.google.com/maps/search/?api=1&query={p['lat']},{p['lng']}")
-        if c.button("Remove", key=f"unpin_{p['id']}", type="tertiary"):
+        if not readonly and c.button("Remove", key=f"unpin_{p['id']}", type="tertiary"):
             pins.remove(p)
             save()
             st.rerun()
@@ -1138,22 +1103,32 @@ def read_only(trip, content):
             if st.button("", icon=":material/content_copy:", help="Copy script", key="copy_script", type="tertiary"):
                 copy_dialog("\n".join("\t".join(str(r.get(k, "")) for k in SCRIPT_COLS) for r in content["script"]))
     with footage:
-        for side, label in (("vertical", "Vertical 9:16"), ("horizontal", "Horizontal 16:9")):
-            st.subheader(label)
-            for i, row in enumerate(content[side]):
-                if not (row.get("Footage") or row.get("Location")):
-                    continue
-                key = f"v_{content['id']}_{side}_{i}"
-                if not on_screen(key) or key not in st.session_state:
-                    st.session_state[key] = bool(row.get("Done"))
-
-                def tick(row=row, key=key):
-                    row["Done"] = st.session_state[key]
-                    save()
-
-                st.checkbox(row.get("Footage") or row.get("Location"), key=key, on_change=tick)
-                if row.get("Location"):
-                    st.markdown(f"[{row['Location']}]({map_link(row['Location'])})")
+        show = st.segmented_control("Show", ["All", "Vertical", "Horizontal"], default="All",
+                                    key=f"vshow_{content['id']}") or "All"
+        for side, label, shape in (("vertical", "Vertical 9:16", "v"), ("horizontal", "Horizontal 16:9", "h")):
+            if show not in ("All", side.title()):
+                continue
+            st.markdown(f"<h3><span class='frame {shape}'></span>{label}</h3>", unsafe_allow_html=True)
+            progress = st.empty()
+            tag = f"vf_{side}_{content['id']}"
+            if not on_screen(tag) or tag not in st.session_state:
+                df = pd.DataFrame(content[side], columns=SHOT_COLS).fillna({"Done": False}).fillna("")
+                df["Done"] = df["Done"].astype(bool)
+                df["Map"] = df["Location"].map(map_link)
+                st.session_state[tag] = df
+                st.session_state[f"ver_{tag}"] = st.session_state.get(f"ver_{tag}", 0) + 1
+            out = st.data_editor(st.session_state[tag], key=f"ed_{tag}_{st.session_state[f'ver_{tag}']}",
+                                 hide_index=True, width="stretch", disabled=["Footage", "Location", "Map"],
+                                 column_config={"Done": st.column_config.CheckboxColumn(width="small"),
+                                                "Footage": st.column_config.TextColumn(width="large"),
+                                                "Map": st.column_config.LinkColumn("Map", display_text="Open map")})
+            ticks = [bool(x) for x in out["Done"]]
+            if ticks != [bool(r.get("Done")) for r in content[side]]:
+                for row, done in zip(content[side], ticks):
+                    row["Done"] = done
+                save()
+            progress.progress(sum(ticks) / len(ticks) if ticks else 0.0, text=f"{sum(ticks)} of {len(ticks)} captured")
+        pin_section(content, readonly=True)
     with refs:
         for i, ref in enumerate(content["refs"], 1):
             st.link_button(ref["title"] or f"Reference {i}", ref["url"], type="tertiary")
