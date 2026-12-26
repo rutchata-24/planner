@@ -211,21 +211,55 @@ def map_link(place):
 
 
 DATE_LINE = re.compile(r"(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*,?\s+[A-Z][a-z]+\.?\s+\d{1,2},?\s+\d{4}")
-TIME_LEAD = re.compile(r"(\s*(?:[-•]\s*)?)(\d{1,2}[:.]\d{2}(?:\s*[-–—~]\s*\d{1,2}[:.]\d{2})?\s*:?)(.*)")
+CLOCK = r"\d{1,2}[:.]\d{2}(?:\s*[APap][Mm])?"
+TIME_LEAD = re.compile(rf"(\s*(?:[-•]\s*)?)({CLOCK}(?:\s*[-–—~]\s*{CLOCK})?\s*:?)(.*)")
+ROUTE = re.compile(r"\b([A-Z]{3})\s*(?:→|->|✈️?)\s*([A-Z]{3})\b")
+
+
+def card(title, lines=(), footer=""):
+    """One rounded card. `title` and `footer` are plain text; `title` may be a flight route."""
+    route = ROUTE.search(title)
+    if route:
+        head = f"{route[1]} <span style='opacity:.35;margin:0 1rem'>→</span> {route[2]}"
+        footer = footer or (title[:route.start()] + title[route.end():]).strip(" -–:,")
+    else:
+        head = html.escape(title)
+    body = "".join(f"<div>{html.escape(x)}</div>" for x in lines if x)
+    foot = (f"<div style='font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;"
+            f"opacity:.55;margin-top:.15rem'>{html.escape(footer)}</div>") if footer else ""
+    return (f"<div style='background:rgba(128,128,128,.09);border-radius:16px;padding:.8rem 1.1rem;"
+            f"margin:.45rem 0;line-height:1.55;overflow-wrap:anywhere'>"
+            f"<div style='font-weight:700'>{head}</div>{body}{foot}</div>")
 
 
 def format_plan(text):
-    """Bold date lines and the time at the start of a line."""
-    out = []
+    """Dates become headings and each timed line becomes a card. Lines under it join the card."""
+    out, current = [], None
+
+    def close():
+        nonlocal current
+        if current:
+            out.append(card(current[0], current[1:]))
+            current = None
+
     for line in text.splitlines():
+        line = line.strip()
         m = TIME_LEAD.fullmatch(line)
-        if DATE_LINE.fullmatch(line.strip()):
-            out.append(f"<b>{html.escape(line.strip())}</b>")
+        if DATE_LINE.fullmatch(line):
+            close()
+            out.append(f"<div style='font-weight:700;color:#1F5C73;margin:1rem 0 .2rem'>{html.escape(line)}</div>")
         elif m:
-            out.append(f"{html.escape(m[1])}<b>{html.escape(m[2])}</b>{html.escape(m[3])}")
+            close()
+            when = m[2].strip().rstrip(":")
+            current = [m[3].strip(" :-–") or when, when if m[3].strip(" :-–") else ""]
+        elif not line:
+            close()
+        elif current:
+            current.append(line)
         else:
-            out.append(html.escape(line))
-    return "<div style='line-height:1.8'>" + "<br>".join(out) + "</div>"
+            out.append(f"<div style='line-height:1.8'>{html.escape(line)}</div>")
+    close()
+    return "".join(out) or "<div></div>"
 
 
 def plan_box(trip):
@@ -1034,6 +1068,27 @@ def text_block(label, text):
         st.code(text, language=None, wrap_lines=True)
 
 
+@st.dialog("Copy text")
+def copy_dialog(text):
+    st.caption("Tap the copy icon at the top right of the text.")
+    st.code(text, language=None, wrap_lines=True)
+
+
+@st.dialog("Import a content file")
+def content_dialog(trip):
+    up = st.file_uploader("Content file (.json)", type="json")
+    if up and st.button("Import", type="primary"):
+        try:
+            c = read_content(up)
+        except (ValueError, KeyError, TypeError, AttributeError):
+            st.error("That isn't a content file exported from this app.")
+            return
+        trip["contents"].append(c)
+        open_item(trip["id"], c["id"])
+        save()
+        st.rerun()
+
+
 def read_only(trip, content):
     if content is None:
         st.title(trip["name"] or "Untitled trip")
@@ -1044,8 +1099,8 @@ def read_only(trip, content):
         with plan_tab:
             st.html(format_plan(trip["plan"]))
             if trip["plan"]:
-                with st.expander("Copy plan"):
-                    st.code(trip["plan"], language=None, wrap_lines=True)
+                if st.button("", icon=":material/content_copy:", help="Copy plan", key="copy_plan", type="tertiary"):
+                    copy_dialog(trip["plan"])
         with budget_tab:
             st.metric(f"Total ({HOME})", f"{sum(in_home(r) or 0 for r in trip['budget']):,.2f}")
             if trip["budget"]:
@@ -1057,16 +1112,19 @@ def read_only(trip, content):
     with planning:
         for label, key in (("Topic", "topic"), ("Hook", "hook"), ("Note", "note")):
             text_block(label, content[key])
+        cards = []
         for row in content["script"]:
-            if any(str(v).strip() for v in row.values()):
-                lines = [f"<b>{html.escape(str(row.get('Time', '')))} {html.escape(str(row.get('Section', '')))}</b>"]
-                lines += [f"<small>{k}</small> {html.escape(str(row.get(k, '')))}"
-                          for k in SCRIPT_COLS[2:] if str(row.get(k, "")).strip()]
-                st.html("<div style='border-bottom:1px solid #8883;padding:.4rem 0'>" + "<br>".join(lines) + "</div>")
+            v = {k: str(row.get(k, "")).strip() for k in SCRIPT_COLS}
+            if any(v.values()):
+                title = v["Section"] or v["Shot"] or v["Time"] or "Scene"
+                cards.append(card(title, [v["Time"] if v["Time"] != title else "",
+                                          v["Shot"] if v["Shot"] != title else "",
+                                          f"“{v['Voice over']}”" if v["Voice over"] else ""], v["Text overlay"]))
+        if cards:
+            st.html("".join(cards))
         if content["script"]:
-            with st.expander("Copy script"):
-                st.code("\n".join("\t".join(str(r.get(k, "")) for k in SCRIPT_COLS) for r in content["script"]),
-                        language=None)
+            if st.button("", icon=":material/content_copy:", help="Copy script", key="copy_script", type="tertiary"):
+                copy_dialog("\n".join("\t".join(str(r.get(k, "")) for k in SCRIPT_COLS) for r in content["script"]))
     with footage:
         for side, label in (("vertical", "Vertical 9:16"), ("horizontal", "Horizontal 16:9")):
             st.subheader(label)
@@ -1183,19 +1241,13 @@ if trip is None:
         date_row(parent)
         plan_box(parent)
         wanderlog_link(parent)
-        st.button("Add content", key="add_main", on_click=add_content, args=(parent,), type="primary")
-        with st.expander("Import a content file"):
-            up = st.file_uploader("Content file (.json)", type="json", key=f"imp_{parent['id']}")
-            if up and st.button("Import content"):
-                try:
-                    c = read_content(up)
-                    parent["contents"].append(c)
-                    open_item(parent["id"], c["id"])
-                    save()
-                    st.rerun()
-                except (ValueError, KeyError, TypeError, AttributeError):
-                    st.error("That isn't a content file exported from this app.")
-        st.button("Move trip to bin", on_click=throw_away, args=("trip", parent, None))
+        with st.container(horizontal=True):
+            st.button("", icon=":material/note_add:", help="Add content", key="add_main", type="tertiary",
+                      on_click=add_content, args=(parent,))
+            if st.button("", icon=":material/upload_file:", help="Import a content file", key="import_main", type="tertiary"):
+                content_dialog(parent)
+            st.button("", icon=":material/delete:", help="Move trip to bin", key="bin_trip", type="tertiary",
+                      on_click=throw_away, args=("trip", parent, None))
     with budget_tab:
         budget_section(parent)
     save()
