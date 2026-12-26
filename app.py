@@ -1099,11 +1099,15 @@ def read_only(trip, content):
         for label, key in (("Topic", "topic"), ("Hook", "hook"), ("Note", "note")):
             text_block(label, content[key])
         if content["script"]:
-            st.dataframe(pd.DataFrame(content["script"], columns=SCRIPT_COLS).fillna(""),
-                         hide_index=True, width="stretch")
-        if content["script"]:
-            if st.button("", icon=":material/content_copy:", help="Copy script", key="copy_script", type="tertiary"):
-                copy_dialog("\n".join("\t".join(str(r.get(k, "")) for k in SCRIPT_COLS) for r in content["script"]))
+            with st.container(gap=None):
+                with st.container(horizontal=True, vertical_alignment="center"):
+                    st.html("<div class='key-head'>Timeline &amp; Script</div>", width="content")
+                    if st.button("", icon=":material/content_copy:", help="Copy script", key="copy_script",
+                                 type="tertiary"):
+                        copy_dialog("\n".join("\t".join(str(r.get(k, "")) for k in SCRIPT_COLS)
+                                              for r in content["script"]))
+                st.dataframe(pd.DataFrame(content["script"], columns=SCRIPT_COLS).fillna(""),
+                             hide_index=True, width="stretch")
     with footage:
         show = st.segmented_control("Show", ["All", "Vertical", "Horizontal"], default="All",
                                     key=f"vshow_{content['id']}") or "All"
