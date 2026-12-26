@@ -215,7 +215,7 @@ CLOCK = r"\d{1,2}[:.]\d{2}(?:\s*[APap][Mm])?"
 TIME_LEAD = re.compile(rf"(\s*(?:[-•]\s*)?)({CLOCK}(?:\s*[-–—~]\s*{CLOCK})?\s*:?)(.*)")
 
 
-CARD_FONT = "font-family:'Source Sans','Source Sans Pro','Source Sans 3',sans-serif;font-size:.875rem;"
+CARD_FONT = 'font-family:"Source Sans","Source Sans Pro","Source Sans 3",sans-serif;font-size:.875rem;'
 
 
 def text_card(text):
