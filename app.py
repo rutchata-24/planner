@@ -58,6 +58,7 @@ h1 {font-weight:300!important}
   [class*="st-key-tools_"] button {min-width:2.5rem!important; padding-left:.5rem; padding-right:.5rem}
   h3 {font-size:1.25rem!important}
 }
+[class*="st-key-copy_"] button {min-height:1.4rem!important; padding:0!important}
 .v {width:14px; height:25px} .h {width:25px; height:14px}
 </style>""", unsafe_allow_html=True)
 
@@ -1044,12 +1045,13 @@ def paste_content(trip):
 def text_block(label, text):
     """Read-only text card with a copy icon beside its heading."""
     if str(text).strip():
-        with st.container(horizontal=True, vertical_alignment="center"):
-            st.markdown(f"<p class='key-head'>{label}</p>", unsafe_allow_html=True, width="content")
-            if st.button("", icon=":material/content_copy:", help=f"Copy {label.lower()}", key=f"copy_{label}",
-                         type="tertiary"):
-                copy_dialog(text)
-        st.html(text_card(text))
+        with st.container(gap=None):  # heading sits right on its card
+            with st.container(horizontal=True, vertical_alignment="center"):
+                st.html(f"<div class='key-head'>{label}</div>", width="content")
+                if st.button("", icon=":material/content_copy:", help=f"Copy {label.lower()}", key=f"copy_{label}",
+                             type="tertiary"):
+                    copy_dialog(text)
+            st.html(text_card(text).replace("margin:.45rem 0;", "margin:0;"))
 
 
 @st.dialog("Copy text")
