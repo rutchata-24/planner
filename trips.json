@@ -1,0 +1,573 @@
+{
+  "trips": [
+    {
+      "id": "69495990",
+      "name": "HAKUBA",
+      "plan": "Location ที่ไปมาในทริปนี้\n- วันแรกถึงช่วงหัวค่ำลงนาริตะ นั่งรถไฟเข้าโรงแรมแล้วนอนลุยต่อวันที่สอง\n- Mt. Takao 1 day hiking\n- Senso-ji temple\n- Yokohama 1 day trip\n- Hakuba 4 วัน 3 คืน [Happo one, Iwatake] ฝนตกทุกวัน ยกเว้นวันแรกที่ไปถึง Hakuba เที่ยวจริง ๆ แค่วันแรก แต่ตามแพลนแน่นจัด ๆ ฝนตกฉ่ำ ๆ ทั้งวันเลยนอนเล่นไม่ได้ทำอะไร \n- กลับมาช็อปปิ้งที่โตเกียวแล้วบินกลับไทย\n",
+      "wanderlog": "https://wanderlog.com/plan/gxbunkciwoedhebl/trip-to-hakuba",
+      "budget": [],
+      "currency": "THB",
+      "contents": [
+        {
+          "id": "c4c1fbc1",
+          "name": "Solo summer trip in Japan",
+          "status": "Idea",
+          "topic": "Summer in Japan on purpose",
+          "note": "Location ที่ไปมาในทริปนี้\n- วันแรกถึงช่วงหัวค่ำลงนาริตะ นั่งรถไฟเข้าโรงแรมแล้วนอนลุยต่อวันที่สอง\n- Mt. Takao 1 day hiking\n- Senso-ji temple\n- Yokohama 1 day trip\n- Hakuba 4 วัน 3 คืน [Happo one, Iwatake] ฝนตกทุกวัน ยกเว้นวันแรกที่ไปถึง Hakuba เที่ยวจริง ๆ แค่วันแรก แต่ตามแพลนแน่นจัด ๆ ฝนตกฉ่ำ ๆ ทั้งวันเลยนอนเล่นไม่ได้ทำอะไร\n- กลับมาช็อปปิ้งที่โตเกียวแล้วบินกลับไทย",
+          "pins": [
+            {
+              "id": "3819c576",
+              "name": "hakuba",
+              "lat": 36.6981614,
+              "lng": 137.8619333
+            }
+          ],
+          "hook": "- ทริปญี่ปุ่นหน้าร้อนที่แพลนแน่นมาก... แต่สุดท้ายจำได้แม่นสุดคือเสียงฝน\n- เมื่อผมตั้งใจมาเที่ยวที่ญี่ปุ่นฤดูร้อน... คนเดียว\n- ฤดูร้อนที่ทุกคนหนี แต่ผมมาเที่ยวที่นี่... คนเดียว\n",
+          "script": [
+            {
+              "Time": "0:00-0:05",
+              "Section": "Hook",
+              "Shot": "ตัดสลับช็อตภูเขาฮาคุบะฟ้าเปิด → ช็อตฝนตกเปียกฉ่ำ",
+              "Voice over": "ผมตั้งใจมาเที่ยวญี่ปุ่นในฤดูที่หลายคนเลี่ยง... คนเดียว",
+              "Text overlay": "Japan Summer Trip"
+            },
+            {
+              "Time": "0:05-0:13",
+              "Section": "Intro / Vibe",
+              "Shot": "มอนทาจบรรยากาศสถานที่ต่างๆ (วัด/เมือง/ภูเขา)",
+              "Voice over": "ทริปนี้เป็น Solo trip ช่วงฤดูร้อนในเดือนสิงหาที่ญี่ปุ่น ผมก็บินมาลงโตเกียว โดนความตั้งใจในทริปนี้ คือ ฮาคุบะ",
+              "Text overlay": "หน้าร้อนไปไหนมาบ้าง?"
+            },
+            {
+              "Time": "0:13-0:20",
+              "Section": "Mt. Takao",
+              "Shot": "วิวทางเดินขึ้นเขา Mt. Takao + ต้นไม้เขียวๆ",
+              "Voice over": "เปิดหัวทริปวอร์มร่างกายด้วยการไปเดย์ทริปที่ Mt. Takao // ร้อนครับ เดินขึ้นลงไปกลับ 10 โล ",
+              "Text overlay": "Mt. Takao · Hiking"
+            },
+            {
+              "Time": "0:20-0:26",
+              "Section": "Senso-ji",
+              "Shot": "โคมแดง Senso-ji + บรรยากาศรอบๆ วัด",
+              "Voice over": "จองโรงแรมนอนแถวนี้พอดี ไม่มาไม่ได้จริง ๆ ครับ Senso-ji คนเยอะเหมือนเดิม",
+              "Text overlay": "Senso-ji Temple"
+            },
+            {
+              "Time": "0:26-0:33",
+              "Section": "Yokohama",
+              "Shot": "วิวริมน้ำ/อาคารเมืองท่า Yokohama",
+              "Voice over": "มีแวะออกนอกโตเกียวไปเดินเล่นเปลี่ยนมู้ดที่ Yokohama ก็เป็นเมืองท่า ผมชอบ mood and vibe บรรยากาศ  ของเมืองมันดูสงบ แต่ก็นั่นแหละครับ แดดเปรี้ยง ๆ ลงหัว",
+              "Text overlay": "Yokohama"
+            },
+            {
+              "Time": "0:33-0:45",
+              "Section": "Hakuba Reality",
+              "Shot": "ช็อต Happo One / Iwatake ตอนฟ้าใส → ตัดพรึ่บเป็นฝนตกทั้งวัน/อยู่ในห้อง",
+              "Voice over": "o",
+              "Text overlay": "Hakuba: เที่ยว 1 / นอน 3"
+            },
+            {
+              "Time": "0:45-0:52",
+              "Section": "Tokyo Shopping",
+              "Shot": "ช็อตถนน/ย่านช้อปปิ้งในโตเกียว + ถุงช้อป",
+              "Voice over": "สุดท้ายกลับโตเกียวแบบซึม ๆ ก่อนบินกลับไทย",
+              "Text overlay": "Tokyo Shopping"
+            },
+            {
+              "Time": "0:52-0:58",
+              "Section": "Outro",
+              "Shot": "ช็อตวิวสวยๆ ที่ชอบสุดในทริปปิดท้าย",
+              "Voice over": "โดยรวมเป็นทริปที่สนุก ช่วงที่ร้อนก็ร้อนเลย บางวันได้แค่นอนฟังเสียงฝน ไว้รอบหน้าไปแก้ตัวที่ฮาคุบะใหม่",
+              "Text overlay": "ไว้ไปแก้มือใหม่นะฮาคุบะ"
+            },
+            {
+              "Time": "",
+              "Section": "",
+              "Shot": "",
+              "Voice over": "",
+              "Text overlay": ""
+            },
+            {
+              "Time": "",
+              "Section": "",
+              "Shot": "",
+              "Voice over": "",
+              "Text overlay": ""
+            }
+          ],
+          "vertical": [
+            {
+              "Done": false,
+              "Footage": "ภูเขาฮาคุบะฟ้าเปิด → ตัดสลับช็อตฝนตกเปียกฉ่ำ",
+              "Location": "Hakuba (Hook)"
+            },
+            {
+              "Done": false,
+              "Footage": "มอนทาจบรรยากาศสถานที่ต่างๆ (วัด/เมือง/ภูเขา)",
+              "Location": "Japan Highlights"
+            },
+            {
+              "Done": false,
+              "Footage": "ทางเดินขึ้นเขา + ต้นไม้เขียวๆ + วิวบนยอดเขา",
+              "Location": "Mt. Takao"
+            },
+            {
+              "Done": false,
+              "Footage": "โคมแดง + บรรยากาศรอบๆ วัด",
+              "Location": "Senso-ji Temple"
+            },
+            {
+              "Done": false,
+              "Footage": "วิวริมน้ำ + อาคารเมืองท่า",
+              "Location": "Yokohama"
+            },
+            {
+              "Done": false,
+              "Footage": "วิว Happo One / Iwatake ตอนฟ้าใส",
+              "Location": "Hakuba (Happo One / Iwatake)"
+            },
+            {
+              "Done": false,
+              "Footage": "ฝนตกทั้งวัน / บรรยากาศในที่พักนอนเล่น",
+              "Location": "Hakuba (Rainy Days)"
+            },
+            {
+              "Done": false,
+              "Footage": "ถนน/ย่านช้อปปิ้ง + ถุงช้อปปิ้ง",
+              "Location": "Tokyo"
+            },
+            {
+              "Done": false,
+              "Footage": "ช็อตวิวสวยๆ ที่ชอบสุดในทริปปิดท้าย",
+              "Location": "Outro / Best View"
+            }
+          ],
+          "horizontal": [],
+          "refs": []
+        }
+      ],
+      "start": "2026-08-23",
+      "end": "2026-08-31"
+    },
+    {
+      "id": "bc7abc72",
+      "name": "Hong Kong",
+      "plan": "Saturday, Feb 20, 2027\n15:55 – 17:00: Hong Kong International Airport (Terminal 1)\n17:00 – 18:00: Hong Kong Station → Hotel \n18:00 – 19:30: Causeway Bay (SOGO Crossing / Times Square)\n19:45 – 20:45: Central\n20:45 – 21:20: Hong Kong Observation Wheel Click to open side panel for more information \n21:20 – 21:35: Star Ferry (Crossing Victoria Harbour)\n21:35 – 22:00: Victoria Harbour Waterfront (Tsim Sha Tsui Promenade / Clock Tower / Hong Kong Museum of Art Click to open side panel for more information  Exterior)\n22:15 – 23:45: Mong Kok (Sneakers Street)\n\nSunday, Feb 21, 2027\n07:30 – 09:30: Kennedy Town (Forbes Street Playground & Waterfront)\n09:30 – 11:00: Hotel Check-out → Depart for Airport\n11:30 – 14:50: Hong Kong International Airport (Terminal 2)\n",
+      "wanderlog": "https://wanderlog.com/plan/hnwvbtzvovljptyr/trip-to-kyushu-2",
+      "contents": [
+        {
+          "id": "4192bfb0",
+          "name": "Budget for a day in Hong Kong",
+          "topic": "The Budget a day for transiting in Hong Kong",
+          "pins": [],
+          "hook": "แวะ Transit ที่ฮ่องกง 1 วันใช้จะใช้งบเท่าไหร่",
+          "script": [
+            {
+              "Time": "0:00-0:05",
+              "Section": "Hook",
+              "Shot": "Fixed Tripod 3 ช็อต: บอร์ดดิ้งพาสวางนิ่ง → แตะบัตร Octopus → วิวอ่าววิคตอเรียตอนค่ำ",
+              "Voice over": "แวะ Transit ที่ฮ่องกง 1 วันเต็มๆ ระหว่างทางไปฟุกุโอกะ... สรุปใช้งบไปเท่าไหร่?",
+              "Text overlay": "แวะ Transit ฮ่องกง 1 วัน งบเท่าไหร่?"
+            },
+            {
+              "Time": "0:05-0:12",
+              "Section": "Transport & Stay",
+              "Shot": "Locked-off ริมหน้าต่าง Airport Express + เฟรมนิ่งภายในห้องพัก Mini Central",
+              "Voice over": "ลงเครื่องปุ๊บ นั่งรถไฟเข้าเมืองมาเช็กอิน Mini Central รวมค่าเดินทางไป-กลับกับที่พักอยู่ที่ ___ บาท",
+              "Text overlay": "ค่าเดินทาง+ที่พัก: ___ บาท"
+            },
+            {
+              "Time": "0:12-0:20",
+              "Section": "Causeway Bay & Central",
+              "Shot": "Static Tripod Frame แยก SOGO ให้คนเดินผ่าน + เฟรมนิ่งวางอาหาร/ใบเสร็จบนโต๊ะ",
+              "Voice over": "ตกเย็นออกมาเดินเล่น Causeway Bay กับ Central ค่ากินมื้อแรกกับของจุกจิกโดนไป ___ บาท",
+              "Text overlay": "Causeway Bay & Central · ___ บาท"
+            },
+            {
+              "Time": "0:20-0:28",
+              "Section": "Wheel & Star Ferry",
+              "Shot": "Fixed Frame ชิงช้าสวรรค์หมุนตัดเส้นขอบฟ้า + วางกล้องนิ่งบนขอบเรือ Star Ferry",
+              "Voice over": "ต่อด้วยชิงช้าสวรรค์ริมอ่าวแล้วนั่ง Star Ferry ข้ามไปจิมซาจุ่ย จ่ายค่ารถค่าเรือไปนิดเดียวแค่ ___ บาท",
+              "Text overlay": "Wheel + Star Ferry · ___ บาท"
+            },
+            {
+              "Time": "0:28-0:36",
+              "Section": "Mong Kok",
+              "Shot": "Locked-off กลางทางเดิน Sneakers Street ให้คนเดินผ่านหน้าเลนส์ + เฟรมนิ่งถุงช้อปปิ้ง/บิล",
+              "Voice over": "ปิดท้ายคืนแรกที่ Mong Kok สายช้อปโดนไปอีก ___ บาท",
+              "Text overlay": "Mong Kok · ___ บาท"
+            },
+            {
+              "Time": "0:36-0:44",
+              "Section": "Kennedy Town",
+              "Shot": "Fixed Frame มองลอดรั้วสนามบาส Forbes Street + เฟรมนิ่งแก้วกาแฟ/อาหารเช้ากับวิวริมน้ำ",
+              "Voice over": "เช้าวันถัดมาไปเดินชิลที่ Kennedy Town เติมกาแฟกับมื้อเช้าอีก ___ บาท",
+              "Text overlay": "Kennedy Town · ___ บาท"
+            },
+            {
+              "Time": "0:44-0:52",
+              "Section": "Total Summary",
+              "Shot": "Static Frame ปีกเครื่องบินที่ HKG Terminal 2 + กราฟิกสรุปยอดรวม",
+              "Voice over": "สรุปทริปแวะพัก 23 ชั่วโมงในฮ่องกง หมดไปทั้งหมด ___ บาท! คุ้มไหม? คอมเมนต์บอกหน่อย",
+              "Text overlay": "รวมทั้งหมด: ___ บาท"
+            }
+          ],
+          "vertical": [
+            {
+              "Done": false,
+              "Footage": "Locked-off วางบอร์ดดิ้งพาส + หน้าจอตั๋วไฟลต์ต่อฟุกุโอกะ",
+              "Location": "HKG Airport (Terminal 1)"
+            },
+            {
+              "Done": false,
+              "Footage": "Fixed Frame เครื่องแตะบัตร Octopus ที่ Airport Express + เฟรมนิ่งวิวหน้าต่างรถไฟ",
+              "Location": "Hong Kong Station"
+            },
+            {
+              "Done": false,
+              "Footage": "Static Frame ภายในห้องพัก Mini Central แสงลอดม่าน",
+              "Location": "Mini Central"
+            },
+            {
+              "Done": false,
+              "Footage": "Static Tripod Frame แยก SOGO ให้คนเดินผ่าน + เฟรมนิ่งมื้ออาหารและใบเสร็จ",
+              "Location": "Causeway Bay"
+            },
+            {
+              "Done": false,
+              "Footage": "Locked-off เก็บเส้นแสงรถวิ่งผ่านฐานตึกสูง + เฟรมนิ่งของกิน/สลิป",
+              "Location": "Central"
+            },
+            {
+              "Done": false,
+              "Footage": "Fixed Frame ชิงช้าสวรรค์หมุนตอนเปิดไฟ + เฟรมนิ่งป้ายราคาตั๋ว",
+              "Location": "Hong Kong Observation Wheel"
+            },
+            {
+              "Done": false,
+              "Footage": "Static Frame แตะบัตรขึ้นเรือ + วางกล้องนิ่งริมกาบเรือข้ามฟาก",
+              "Location": "Star Ferry"
+            },
+            {
+              "Done": false,
+              "Footage": "Locked-off กลางทางเดิน Sneakers Street + เฟรมนิ่งถุงช้อปปิ้ง/ป้ายราคา",
+              "Location": "Mong Kok (Sneakers Street)"
+            },
+            {
+              "Done": false,
+              "Footage": "Fixed Frame ลอดซี่รั้วสนามบาส Forbes Street + เฟรมนิ่งกาแฟ/อาหารเช้าและบิล",
+              "Location": "Kennedy Town"
+            },
+            {
+              "Done": false,
+              "Footage": "Static Frame ลากกระเป๋าพ้นเฟรม + เฟรมนิ่งปีกเครื่องบินเตรียมบินต่อ",
+              "Location": "Mini Central → HKG Airport (Terminal 2)"
+            }
+          ],
+          "horizontal": [],
+          "refs": [],
+          "status": "Idea",
+          "note": ""
+        },
+        {
+          "id": "cd50b7a5",
+          "topic": "Where would we go if we have only a day in Hong Kong?",
+          "hook": "ถ้ามีเวลาแค่ 1 วันที่ฮ่องกง จะไปไหนได้บ้าง",
+          "script": [
+            {
+              "Time": "0:00-0:05",
+              "Section": "Hook",
+              "Shot": "Fixed Tripod / Locked-off 3 ช็อต: ชิงช้าสวรรค์หมุนช้าๆ → เรือ Star Ferry แล่นผ่านเฟรม → รั้วสนามบาส Kennedy Town เห็นทะเล",
+              "Voice over": "ถ้ามีเวลาแค่ 1 วันที่ฮ่องกง... จะไปไหนได้บ้าง?",
+              "Text overlay": "1 Day in Hong Kong"
+            },
+            {
+              "Time": "0:05-0:11",
+              "Section": "Intro",
+              "Shot": "Locked-off มองทะลุกระจก HKG Terminal 1 ให้ผู้โดยสารเดินผ่าน + เฟรมหน้าต่างเครื่องบินนิ่งๆ",
+              "Voice over": "23 ชั่วโมง ระหว่างทางไปฟุกุโอกะ",
+              "Text overlay": "23H Transit · HKG"
+            },
+            {
+              "Time": "0:11-0:16",
+              "Section": "Check-in",
+              "Shot": "Fixed Frame ริมหน้าต่างรถไฟให้วิวอุโมงค์วิ่งผ่าน → เฟรมนิ่งในห้อง Mini Central แสงลอดม่าน",
+              "Voice over": "ถึงบ่ายสี่ เก็บของที่ Mini Central แล้วออกไปต่อ",
+              "Text overlay": "17:00 · Mini Central"
+            },
+            {
+              "Time": "0:16-0:23",
+              "Section": "Causeway Bay",
+              "Shot": "Static Tripod Frame เก็บจังหวะคนเดินตัดหน้าแยก SOGO + เฟรมนิ่งเงยรับไฟตึก Times Square",
+              "Voice over": "เริ่มค่ำที่ Causeway Bay",
+              "Text overlay": "18:00 · Causeway Bay"
+            },
+            {
+              "Time": "0:23-0:30",
+              "Section": "Central & Wheel",
+              "Shot": "Locked-off ฐานตึกสูง Central ให้แสงรถไหลผ่าน → เฟรมนิ่งชิงช้าสวรรค์หมุนตัดเส้นขอบฟ้า",
+              "Voice over": "แสงไฟริมอ่าวก่อนข้ามฟาก",
+              "Text overlay": "19:45 · Central & Wheel"
+            },
+            {
+              "Time": "0:30-0:39",
+              "Section": "Star Ferry & TST",
+              "Shot": "Static Frame วางกล้องบนขอบเรือให้เส้นขอบฟ้าเลื่อนออก → Locked-off เงาคนริมอ่าวหน้าหอนาฬิกา",
+              "Voice over": "อีกฝั่งของอ่าววิคตอเรีย",
+              "Text overlay": "21:20 · Star Ferry & TST"
+            },
+            {
+              "Time": "0:39-0:46",
+              "Section": "Mong Kok",
+              "Shot": "Fixed Tripod Frame กลางทางเดิน Sneakers Street ให้คนเดินผ่านหน้าเลนส์ ทิ้งแสงนีออนเป็น Rim Light",
+              "Voice over": "ดึกๆ ที่ Mong Kok",
+              "Text overlay": "22:15 · Mong Kok"
+            },
+            {
+              "Time": "0:46-0:54",
+              "Section": "Kennedy Town",
+              "Shot": "Locked-off มองลอดซี่รั้ว Forbes Street Playground ให้คลื่นทะเลขยับเบาๆ → เฟรมนิ่งริมน้ำยามเช้า",
+              "Voice over": "เช้าวันใหม่... เงียบและนิ่งกว่าเดิม",
+              "Text overlay": "07:30 · Kennedy Town"
+            },
+            {
+              "Time": "0:54-1:00",
+              "Section": "Outro",
+              "Shot": "Static Frame ประตูทางออก Mini Central → เฟรมนิ่งปีกเครื่องบินที่ HKG Terminal 2 แล้ว Fade to Black",
+              "Voice over": "Next stop, Fukuoka.",
+              "Text overlay": "Next Stop · Fukuoka"
+            }
+          ],
+          "vertical": [
+            {
+              "Done": false,
+              "Footage": "Locked-off วางกล้องนิ่ง 10-15 วิ ให้ผู้โดยสารเดินผ่านโถงกระจก + เฟรมหน้าต่างเครื่องบิน",
+              "Location": "HKG Airport (Terminal 1)"
+            },
+            {
+              "Done": false,
+              "Footage": "Fixed Frame ริมหน้าต่างรถไฟ + Static Frame แสงลอดม่านในห้องพัก",
+              "Location": "Hong Kong Station → Mini Central"
+            },
+            {
+              "Done": false,
+              "Footage": "Static Tripod Frame แยก SOGO ให้คนเดินผ่าน + เฟรมนิ่งเงยตึก Times Square",
+              "Location": "Causeway Bay"
+            },
+            {
+              "Done": false,
+              "Footage": "Locked-off เก็บเส้นแสงรถวิ่งผ่านฐานตึกสูง",
+              "Location": "Central"
+            },
+            {
+              "Done": false,
+              "Footage": "Fixed Frame ชิงช้าสวรรค์หมุนตัดเส้นขอบฟ้ายามค่ำคืน",
+              "Location": "Hong Kong Observation Wheel"
+            },
+            {
+              "Done": false,
+              "Footage": "Static Frame วางกล้องบนขอบเรือให้เส้นขอบฟ้าค่อยๆ เลื่อนออก",
+              "Location": "Star Ferry"
+            },
+            {
+              "Done": false,
+              "Footage": "Locked-off Silhouette เงาคนริมทางเดินหน้าหอนาฬิกา / Museum of Art",
+              "Location": "Tsim Sha Tsui Promenade"
+            },
+            {
+              "Done": false,
+              "Footage": "Fixed Tripod Frame กลาง Sneakers Street ให้คนเดินผ่านหน้าเลนส์ (ไฟนีออน)",
+              "Location": "Mong Kok (Sneakers Street)"
+            },
+            {
+              "Done": false,
+              "Footage": "Locked-off มองลอดซี่รั้ว Forbes Street เห็นคลื่นทะเล + เฟรมนิ่งริมน้ำเช้า",
+              "Location": "Kennedy Town (Forbes Street)"
+            },
+            {
+              "Done": false,
+              "Footage": "Static Frame ลากกระเป๋าพ้นเฟรม → เฟรมนิ่งปีกเครื่องบินเตรียมบินต่อ",
+              "Location": "Mini Central → HKG Airport (Terminal 2)"
+            }
+          ],
+          "horizontal": [],
+          "refs": [],
+          "name": "A Day in Hong Kong",
+          "pins": [
+            {
+              "id": "7cbae986",
+              "name": "Kennedy town",
+              "lat": 22.2822235,
+              "lng": 114.1292619
+            },
+            {
+              "id": "708e9a22",
+              "name": "HKG Airport (Terminal 1)",
+              "lat": 22.31617,
+              "lng": 113.93595
+            },
+            {
+              "id": "a4e39e40",
+              "name": "Hong Kong Station → Mini Central",
+              "lat": 22.284377,
+              "lng": 114.158056
+            },
+            {
+              "id": "cdcb530a",
+              "name": "Causeway Bay",
+              "lat": 22.2859787,
+              "lng": 114.1914919
+            },
+            {
+              "id": "ec2e1dbc",
+              "name": "Hong Kong Observation Wheel",
+              "lat": 22.2852859,
+              "lng": 114.1617221
+            },
+            {
+              "id": "67f1ab5a",
+              "name": "Tsim Sha Tsui Promenade",
+              "lat": 22.2970156,
+              "lng": 114.1780597
+            },
+            {
+              "id": "1db0b3cf",
+              "name": "Mong Kok (Sneakers Street)",
+              "lat": 22.3187166,
+              "lng": 114.1710884
+            },
+            {
+              "id": "baeb6f78",
+              "name": "Kennedy Town (Forbes Street)",
+              "lat": 22.2814043,
+              "lng": 114.1276561
+            },
+            {
+              "id": "4fee62dc",
+              "name": "Mini Central → HKG Airport (Terminal 2)",
+              "lat": 22.2804652,
+              "lng": 114.1563259
+            }
+          ],
+          "status": "Idea",
+          "note": ""
+        }
+      ],
+      "budget": [
+        {
+          "Date": "",
+          "Category": "Other",
+          "Item": "Hello",
+          "Amount": 500.0,
+          "Currency": "HKD"
+        },
+        {
+          "Date": "",
+          "Category": "Other",
+          "Item": "HI",
+          "Amount": 30.0,
+          "Currency": "HKD"
+        },
+        {
+          "Date": "",
+          "Category": "Lodging",
+          "Item": "Hotel",
+          "Amount": 1232.0,
+          "Currency": "HKD"
+        }
+      ],
+      "currency": "HKD",
+      "start": "2027-02-20",
+      "end": "2027-02-21"
+    },
+    {
+      "id": "dc09bd23",
+      "name": "Kyushu",
+      "plan": "Sunday, Feb 21, 2027\n08:00 - 11:30: Tsim Sha Tsui / Star Ferry / Central / The Peak\n11:30 - 12:30: Hotel / Hong Kong International Airport (Terminal 2)\n14:50 - 18:55: Fukuoka Airport\n19:30 - 20:30: Hakata Station\n21:00 - : Nakasu Food Stalls Street\n\nMonday, Feb 22, 2027\n07:30 - 11:30: Uminonakamichi Seaside Park\n11:30 - 12:45: Hakata Station\n13:00 - 16:00: Dazaifu Tenmangu Shrine\n16:30 - 18:30: Kagoshima-Chuo Station\n19:00 - : Tenmonkan\n\nTuesday, Feb 23, 2027\n08:00 - 10:00: Kirishima-Jingu Station\n10:00 - 15:30: Kirishima Jingu Shrine / Ebino Kogen\n16:00 - 18:00: Kagoshima\n\nWednesday, Feb 24, 2027\n08:30 - 12:30: Sakurajima\n13:00 - 15:30: Sengan-en Garden\n16:30 - 18:30: Shiroyama Park Observatory\n\nThursday, Feb 25, 2027\n07:30 - 14:30: Mojiko\n14:50 - 18:10: Oita Station / Oita Castle Ruins Park\n\nFriday, Feb 26, 2027\n07:30 - 16:30: Kuju / Mount Tsurumi / Takasakiyama Natural Zoological Garden\n17:30 - : Oita Station\n\nSaturday, Feb 27, 2027\n08:30 - 15:30: Yufuin Station / Yunotsubo Kaido / Kinrin Lake\n15:56 - 18:10: Hakata Station\n18:30 - 21:00: Takeshita Station / Mitsui Shopping Park LaLaport Fukuoka\n\nSunday, Feb 28, 2027\n07:15 - 07:45: Fukuoka Airport\n10:00 - 14:00: Don Mueang International Airport",
+      "wanderlog": "https://wanderlog.com/plan/hnwvbtzvovljptyr/trip-to-kyushu-2",
+      "contents": [
+        {
+          "id": "7216de5b",
+          "name": "Public transportation",
+          "status": "Idea",
+          "topic": "Traveling along Kyushu island without personal car",
+          "note": "",
+          "pins": [],
+          "hook": "- ใช้แค่ขนส่งสาธารณะเที่ยวเกาะคิวชู",
+          "script": [],
+          "vertical": [],
+          "horizontal": [],
+          "refs": []
+        }
+      ],
+      "budget": [],
+      "currency": "THB",
+      "start": "2027-02-21",
+      "end": "2027-02-28"
+    },
+    {
+      "id": "a2333854",
+      "name": "Almaty",
+      "plan": "",
+      "wanderlog": "",
+      "budget": [],
+      "currency": "THB",
+      "contents": [
+        {
+          "id": "90ed9e85",
+          "name": "Day Hike",
+          "status": "Idea",
+          "topic": "Is there a location for day hiking?",
+          "note": "",
+          "pins": [],
+          "hook": "",
+          "script": [],
+          "vertical": [],
+          "horizontal": [],
+          "refs": []
+        },
+        {
+          "id": "241f49cb",
+          "name": "Beef hater",
+          "status": "Idea",
+          "topic": "What if beef hater must be on Almaty trip.",
+          "note": "",
+          "pins": [],
+          "hook": "เที่ยวคาซัคสถานฉบับคนไม่ชอบกินเนื้อได้ไหม?",
+          "script": [],
+          "vertical": [],
+          "horizontal": [],
+          "refs": []
+        }
+      ],
+      "start": "2027-05-29",
+      "end": "2027-06-06"
+    },
+    {
+      "id": "d58531df",
+      "name": "Panorama Ginza",
+      "plan": "",
+      "wanderlog": "",
+      "budget": [],
+      "currency": "THB",
+      "contents": [
+        {
+          "id": "9235ec5b",
+          "name": "Mt. Fuji climbing",
+          "status": "Idea",
+          "topic": "Mt. Fuji preparation",
+          "note": "- เปิดเมื่อไหร่? ดูที่ไหน?\n- จอง Hut\n- ขอ permission\n- เตรียมอุปกรณ์ให้พร้อมตาม requiement\n- ลุย",
+          "pins": [],
+          "hook": "- มีอะไรที่เราต้องเตรียมบ้างถ้าอยากปีนฟูจิซัง?\n- ถ้าอยากขึ้นฟูจิซังต้องเตรียมอะไรบ้าง?",
+          "script": [],
+          "vertical": [],
+          "horizontal": [],
+          "refs": []
+        }
+      ],
+      "start": "2027-07-23",
+      "end": "2027-08-01"
+    }
+  ],
+  "bin": []
+}
